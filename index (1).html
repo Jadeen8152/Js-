@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JS – Uñas, pestañas, manicure y pedicure</title>
+<meta name="claude:search" content="Sitio de un spa de uñas y pestañas. Muestra los servicios de manicure, pedicure, uñas y pestañas, horarios y un botón para escribir por WhatsApp y agendar cita. Diseño en tonos ciruela y frambuesa con muestras de esmalte en forma de uña.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFE4F2;--ink:#3A0F2A;--muted:#8A4A6B;--accent:#FF2E93;--on-accent:#fff;--line:#FFC9E3;--soft:#FFDDEE;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2A0A1E;--ink:#FFE3F1;--muted:#E9A9CB;--accent:#FF5AAE;--on-accent:#2A0A1E;--line:#5A1B40;--soft:#3D1029}}
+:root[data-theme="dark"]{--bg:#2A0A1E;--ink:#FFE3F1;--muted:#E9A9CB;--accent:#FF5AAE;--on-accent:#2A0A1E;--line:#5A1B40;--soft:#3D1029}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cpath fill='%23FF8CC6' opacity='.55' d='M30 10l4 14 14 4-14 4-4 14-4-14-14-4 14-4z'/%3E%3Cpath fill='%23fff' d='M150 120l5 17 17 5-17 5-5 17-5-17-17-5 17-5z'/%3E%3C/svg%3E");color:var(--ink);font-family:Figtree,system-ui,sans-serif;font-size:1.05rem;line-height:1.6}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:960px;margin:0 auto;padding:0 1.4rem}
+header{padding:1.2rem 0;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:Fredoka,sans-serif;font-weight:600;font-size:1.15rem}
+a{color:inherit}
+.btn{display:inline-block;background:var(--accent);color:var(--on-accent);padding:.85rem 1.5rem;border-radius:999px;text-decoration:none;font-weight:600}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.hero{padding:3rem 0 3.5rem}
+.hero h1{font-size:clamp(2.6rem,9vw,5.4rem);font-weight:700;max-width:12ch;letter-spacing:-.02em}
+.hero p{max-width:34rem;color:var(--muted);margin:1.2rem 0 1.8rem}
+.nails{display:flex;gap:.6rem;margin-top:3rem;align-items:flex-end}
+.nails span{flex:1;max-width:74px;border-radius:50% 50% 14px 14px/62% 62% 14px 14px}
+.nails span:nth-child(1){height:96px;background:#FF2E93}
+.nails span:nth-child(2){height:116px;background:#FF8CC6}
+.nails span:nth-child(3){height:128px;background:#FFD1E8}
+.nails span:nth-child(4){height:112px;background:#E0116F}
+.nails span:nth-child(5){height:90px;background:#FFB3D9}
+section{padding:3rem 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(1.8rem,5vw,2.6rem);margin-bottom:1.5rem}
+.svc{display:grid;gap:0}
+.svc div{padding:1.1rem 0;border-bottom:1px solid var(--line);display:grid;gap:.2rem}
+.svc div:last-child{border-bottom:0}
+.svc h3{font-size:1.4rem}
+.svc p{margin:0;color:var(--muted)}
+@media(min-width:700px){.svc div{grid-template-columns:14rem 1fr;gap:2rem;align-items:baseline}}
+.info{background:var(--soft);border-radius:28px;padding:2rem 1.6rem}
+.info p{margin:.3rem 0}
+footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem}
+.wrap{position:relative;z-index:1}
+.stk{position:fixed;z-index:0;pointer-events:none;width:clamp(36px,8vw,120px);height:auto;opacity:.4}
+@media(min-width:1100px){.stk{opacity:1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="h" viewBox="0 0 100 90"><path d="M50 88C10 58 0 40 0 24 0 10 11 0 25 0c10 0 20 6 25 15C55 6 65 0 75 0c14 0 25 10 25 24 0 16-10 34-50 64z"/></symbol>
+<symbol id="s" viewBox="0 0 100 100"><path d="M50 0L60 40L100 50L60 60L50 100L40 60L0 50L40 40Z"/></symbol>
+<symbol id="p" viewBox="0 0 60 100"><rect x="22" y="0" width="16" height="28" rx="4" fill="#3A0F2A"/><rect x="26" y="28" width="8" height="10" fill="#fff"/><rect x="4" y="38" width="52" height="60" rx="12"/><ellipse cx="16" cy="54" rx="4" ry="8" fill="#fff"/></symbol>
+</defs></svg>
+<svg class="stk" viewBox="0 0 100 90" style="left:1.5vw;top:10%;color:#FF2E93;transform:rotate(-12deg)"><use href="#h" fill="currentColor"/></svg>
+<svg class="stk" viewBox="0 0 60 100" style="left:2vw;top:34%;color:#FF2E93;transform:rotate(10deg)"><use href="#p" fill="currentColor"/></svg>
+<svg class="stk" viewBox="0 0 100 100" style="left:1vw;top:58%;color:#fff;transform:rotate(8deg)"><use href="#s" fill="currentColor"/></svg>
+<svg class="stk" viewBox="0 0 100 90" style="left:3vw;top:76%;color:#FF8CC6;transform:rotate(14deg)"><use href="#h" fill="currentColor"/></svg>
+<svg class="stk" viewBox="0 0 100 100" style="right:1.5vw;top:8%;color:#FF8CC6;transform:rotate(12deg)"><use href="#s" fill="currentColor"/></svg>
+<svg class="stk" viewBox="0 0 60 100" style="right:2vw;top:24%;color:#C2185B;transform:rotate(-10deg)"><use href="#p" fill="currentColor"/></svg>
+<svg class="stk" viewBox="0 0 100 90" style="right:1vw;top:50%;color:#FF2E93;transform:rotate(10deg)"><use href="#h" fill="currentColor"/></svg>
+<svg class="stk" viewBox="0 0 100 100" style="right:3vw;top:72%;color:#fff;transform:rotate(-8deg)"><use href="#s" fill="currentColor"/></svg>
+<div class="wrap">
+<header><span class="logo">JS ✦</span><a href="https://wa.me/525638022392?text=Hola%2C%20quiero%20agendar%20una%20cita">Agendar</a></header>
+
+<main>
+<div class="hero">
+<h1>Uñas y pestañas con mucho glam.</h1>
+<p>Un spa para consentirte con uñas, pestañas, manicure y pedicure, en un ambiente tranquilo y con atención personal.</p>
+<a class="btn" href="https://wa.me/525638022392?text=Hola%2C%20quiero%20agendar%20una%20cita" id="wa">Agendar por WhatsApp</a>
+<div class="nails" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+</div>
+
+<section id="servicios">
+<h2>Servicios</h2>
+<div class="svc">
+<div><h3>Manicure</h3><p>Cuidado de manos y cutículas, limpieza y esmalte a tu gusto.</p></div>
+<div><h3>Pedicure</h3><p>Pies suaves y descansados, con exfoliación y esmaltado.</p></div>
+<div><h3>Uñas</h3><p>Tenemos muchos efectos para uñas. Para cualquier efecto, <a href="https://wa.me/525638022392?text=Hola%2C%20quiero%20preguntar%20por%20un%20efecto%20de%20u%C3%B1as">pregunta por WhatsApp</a>.</p></div>
+<div><h3>Pestañas</h3><p>Una mirada más definida, con un resultado natural y cómodo.</p></div>
+</div>
+</section>
+
+<section id="cita">
+<h2>Agenda tu cita</h2>
+<div class="info">
+<p><strong>Escríbenos por WhatsApp</strong> y elige tu servicio y horario.</p>
+<p>Lunes a viernes: 10:00 a.m. a 7:00 p.m.<br>Sábados y domingos: 10:00 a.m. a 9:00 p.m.</p>
+<p>Dirección: agrega aquí la dirección del spa</p>
+<p style="margin-top:1.2rem"><a class="btn" href="https://wa.me/525638022392?text=Hola%2C%20quiero%20agendar%20una%20cita">Escribir ahora</a></p>
+</div>
+</section>
+</main>
+
+<footer>© JS</footer>
+</div>
+<script>
+(function(){if(!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent))return;
+document.querySelectorAll('a[href*="wa.me"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var t=Date.now();location.href='whatsapp://send?phone=525638022392&text='+encodeURIComponent('Hola, quiero agendar una cita');setTimeout(function(){if(!document.hidden&&Date.now()-t<2500){location.href='https://wa.me/525638022392'}},1500)})})})();
+</script>
+</body>
+</html>
